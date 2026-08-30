@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-sand: #F7F2E7;
+  --color-sand-2: #EFE7D6;
+  --color-ink: #0B1F1A;
+  --color-ink-2: #12312A;
+  --color-brand: #0E4D3C;
+  --color-brand-600: #0B3D30;
+  --color-brand-300: #4E9C81;
+  --color-accent: #C8892E;
+  --color-accent-200: #E7BE7B;
+  --color-foreground: #16241F;
+  --color-muted: #6B7A73;
+  --color-line: #DED3BE;
+
+  --font-display: "Readex Pro", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Admin console palette — deliberately unrelated to the business-side
+     sand/emerald theme so staff always know which product they are in. */
+  --color-adm-bg: #080B11;
+  --color-adm-panel: #10151F;
+  --color-adm-panel-2: #161D2A;
+  --color-adm-line: #222C3C;
+  --color-adm-text: #D3DEEC;
+  --color-adm-muted: #6E819A;
+  --color-adm-cyan: #34D2E3;
+  --color-adm-green: #3DD68C;
+  --color-adm-amber: #F0B429;
+  --color-adm-violet: #9B8CF5;
+  --color-adm-red: #FF6B6B;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-sand);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.grain {
+  background-image: radial-gradient(rgba(11, 31, 26, 0.055) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.arabesque {
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(200, 137, 46, 0.18) 0, transparent 55%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 22px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 22px);
+}
+
+.glow-ring {
+  box-shadow: 0 0 0 1px rgba(200,137,46,0.35), 0 24px 60px -24px rgba(11,31,26,0.55);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #0B1F1A;
+}
+
+@keyframes marquee-rtl {
+  from { transform: translateX(0); }
+  to { transform: translateX(50%); }
+}
+.marquee-track {
+  animation: marquee-rtl 32s linear infinite;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.floaty { animation: floaty 7s ease-in-out infinite; }
+
+@keyframes pulseline {
+  0% { stroke-dashoffset: 260; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* Admin console surface: faint technical grid + scanline vignette. */
+.adm-grid {
+  background-image:
+    linear-gradient(rgba(52, 210, 227, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(52, 210, 227, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.adm-mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "tnum" 1;
+}
+
+@keyframes blip {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.blip { animation: blip 1.8s ease-in-out infinite; }
